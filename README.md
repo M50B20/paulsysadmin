@@ -30,8 +30,7 @@ netlify deploy --prod --dir dist
 ```bash
 npm run build
 npm run deploy   # gh-pages -d dist
-```
-Pense à mettre `site: 'https://ton-domaine.fr'` dans `astro.config.mjs`.
+'''
 
 ---
 
@@ -75,11 +74,6 @@ src/
 | Texte "À propos"       | `src/components/About.astro`   |
 | Schéma réseau home-lab | `src/components/Projects.astro` (SVG inline) |
 
-## CV
-
-Dépose ton CV PDF ici : `public/assets/documents/CV_Paul_Pichon.pdf`  
-Le lien "Télécharger le CV" dans le Hero pointe déjà vers ce chemin.
-
 ## Licence
 
-Code source MIT · Contenu personnel © Paul Pichon
+Code source MIT
