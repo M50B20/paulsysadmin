@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string; // chemin de la page dans cette langue, ex. '/' ou '/en/'
+}
+const { lang, title, description, path } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = `${site}${path}`;
+const ogImage = `${site}/og.png`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Paul PICHON" />
+    <meta name="theme-color" content="#070707" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={`${site}/`} />
+    <link rel="alternate" hreflang="en" href={`${site}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      // Active les animations seulement si JS tourne et que l'utilisateur ne demande pas moins de mouvement.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-anim');
+        // Filet de sécurité : si le script principal ne démarre pas, on réaffiche tout.
+        window.__animFallback = setTimeout(function () {
+          document.documentElement.classList.remove('js-anim');
+        }, 4000);
+      }
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Paul PICHON',
+      jobTitle: lang === 'fr' ? 'Administrateur systèmes et réseaux' : 'Systems and network administrator',
+      worksFor: { '@type': 'Organization', name: 'Alsatis Services' },
+      alumniOf: ['CESI', 'Lycée de Mirepoix'],
+      address: { '@type': 'PostalAddress', addressLocality: 'Foix', addressCountry: 'FR' },
+      url: canonical,
+      sameAs: ['https://www.linkedin.com/in/paul-p28535', 'https://github.com/M50B20'],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

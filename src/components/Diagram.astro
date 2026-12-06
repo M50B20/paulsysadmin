@@ -1,0 +1,162 @@
+---
+// Schémas techniques en SVG, un par projet. Les tracés .draw se dessinent au scroll.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+// Cluster de 7 nœuds en anneau autour du stack de switchs
+const cx = 200;
+const cy = 150;
+const r = 105;
+const nodes = Array.from({ length: 7 }, (_, i) => {
+  const a = (-90 + (360 / 7) * i) * (Math.PI / 180);
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) * 0.82, n: i + 1 };
+});
+---
+
+<svg class="diagram" viewBox="0 0 400 300" role="img" aria-hidden="true" data-diagram>
+  {id === 'mirepoix' && (
+    <g>
+      {nodes.map((p) => (
+        <g>
+          <path class="stroke draw" d={`M${cx - 6} ${cy} L${p.x - 3} ${p.y}`} />
+          <path class="stroke-accent draw dash" d={`M${cx + 6} ${cy} L${p.x + 3} ${p.y}`} opacity="0.7" />
+        </g>
+      ))}
+      {nodes.map((p) => (
+        <g class="pop">
+          <rect class="node" x={p.x - 22} y={p.y - 11} width="44" height="22" rx="4" />
+          <circle class="node-accent blink" cx={p.x - 13} cy={p.y} r="2.2" style={`animation-delay:${p.n * 0.37}s`} />
+          <text x={p.x - 6} y={p.y + 3.5} style="font-size:9px">{`PVE${p.n}`}</text>
+        </g>
+      ))}
+      <g class="pop">
+        <rect class="node" x={cx - 34} y={cy - 18} width="68" height="16" rx="3" />
+        <rect class="node" x={cx - 34} y={cy + 2} width="68" height="16" rx="3" />
+        <text x={cx - 22} y={cy - 6.5} style="font-size:8.5px">SW · 1</text>
+        <text x={cx - 22} y={cy + 13.5} style="font-size:8.5px">SW · 2</text>
+      </g>
+      <text x="16" y="286">7 nodes · 128 cores · 320 GB ECC</text>
+    </g>
+  )}
+
+  {id === 'ecomouv' && (
+    <g>
+      <path id="eco-path" class="stroke draw" d="M48 150 C 90 150, 95 95, 140 95 S 190 150, 230 150 L 290 150 C 320 150, 320 205, 352 205" />
+      <path class="stroke draw dash" d="M290 150 C 320 150, 320 95, 352 95" />
+      <circle class="packet" r="3.5">
+        <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#eco-path" />
+        </animateMotion>
+      </circle>
+      <circle class="packet" r="3.5" opacity="0.6">
+        <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite">
+          <mpath href="#eco-path" />
+        </animateMotion>
+      </circle>
+      <g class="pop">
+        <rect class="node" x="18" y="134" width="60" height="32" rx="6" />
+        <text x="30" y="154">CAR</text>
+        <text x="16" y="184" style="font-size:9px">Capteurs</text>
+      </g>
+      <g class="pop">
+        <circle class="node" cx="140" cy="95" r="20" />
+        <text x="130" y="99">4G</text>
+      </g>
+      <g class="pop">
+        <path class="node" d="M210 150 a 18 18 0 0 1 18 -18 a 22 22 0 0 1 40 6 a 14 14 0 0 1 4 28 h -50 a 13 13 0 0 1 -12 -16 z" />
+        <text x="214" y="190" style="font-size:9px">CF Tunnel</text>
+      </g>
+      <g class="pop">
+        <rect class="node" x="334" y="80" width="50" height="30" rx="4" />
+        <text x="340" y="99" style="font-size:9px">DASH</text>
+        <rect class="node" x="330" y="186" width="58" height="12" rx="2" />
+        <rect class="node" x="330" y="200" width="58" height="12" rx="2" />
+        <rect class="node" x="330" y="214" width="58" height="12" rx="2" />
+        <circle class="node-accent blink" cx="337" cy="192" r="2" />
+        <circle class="node-accent blink" cx="337" cy="206" r="2" style="animation-delay:.6s" />
+        <circle class="node-accent blink" cx="337" cy="220" r="2" style="animation-delay:1.2s" />
+        <text x="332" y="244" style="font-size:9px">PVE ×3</text>
+      </g>
+      <text x="16" y="286">latency &lt; 2 s · 0 inbound port</text>
+    </g>
+  )}
+
+  {id === 'zerotrust' && (
+    <g>
+      <rect class="stroke draw dash" x="20" y="40" width="110" height="200" rx="10" />
+      <rect class="stroke draw dash" x="270" y="40" width="110" height="92" rx="10" />
+      <rect class="stroke draw dash" x="270" y="148" width="110" height="92" rx="10" />
+      <path class="stroke draw" d="M130 140 L 175 140" />
+      <path class="stroke-accent draw" d="M225 140 L 248 140 L 248 86 L 270 86" />
+      <path class="stroke-accent draw" d="M248 140 L 248 194 L 270 194" />
+      <g class="pop">
+        <rect class="node" x="175" y="112" width="50" height="56" rx="6" />
+        <path class="stroke-accent" d="M186 124 h28 M186 134 h28 M186 144 h28 M186 154 h28" opacity="0.8" />
+        <text x="178" y="186" style="font-size:9px">pfSense</text>
+      </g>
+      <text x="30" y="62">LAN</text>
+      <text x="280" y="62">DMZ · PROXY</text>
+      <text x="280" y="170">DMZ · WEB</text>
+      <g class="pop">
+        <rect class="node" x="36" y="80" width="78" height="22" rx="4" />
+        <text x="44" y="95" style="font-size:9px">AD · DC</text>
+        <rect class="node" x="36" y="110" width="78" height="22" rx="4" />
+        <text x="44" y="125" style="font-size:9px">AD CS</text>
+        <rect class="node" x="36" y="140" width="78" height="22" rx="4" />
+        <text x="44" y="155" style="font-size:9px">WAZUH</text>
+        <rect class="node" x="286" y="76" width="78" height="22" rx="4" />
+        <text x="294" y="91" style="font-size:9px">NGINX</text>
+        <rect class="node" x="286" y="184" width="78" height="22" rx="4" />
+        <text x="294" y="199" style="font-size:9px">APPS</text>
+      </g>
+      <text x="16" y="286">deny by default · wireguard</text>
+    </g>
+  )}
+
+  {id === 'homelab' && (
+    <g>
+      <rect class="stroke draw" x="120" y="28" width="160" height="232" rx="6" />
+      <path class="stroke draw" d="M132 28 v232 M268 28 v232" opacity="0.5" />
+      {[
+        { y: 48, h: 26, label: 'PowerEdge R610', leds: 3 },
+        { y: 82, h: 26, label: 'PVE · VMs', leds: 2 },
+        { y: 116, h: 26, label: 'PBS · Backup', leds: 2 },
+        { y: 150, h: 18, label: 'Switch', leds: 6 },
+        { y: 176, h: 22, label: 'OptiPlex Micro', leds: 1 },
+        { y: 206, h: 22, label: 'OptiPlex Micro', leds: 1 },
+      ].map((u, i) => (
+        <g class="pop">
+          <rect class="node" x="140" y={u.y} width="120" height={u.h} rx="3" />
+          <text x="150" y={u.y + u.h / 2 + 3.5} style="font-size:8.5px">{u.label}</text>
+          {Array.from({ length: u.leds }, (_, k) => (
+            <circle class="node-accent blink" cx={250 - k * 6} cy={u.y + u.h / 2} r="1.8" style={`animation-delay:${(i * 0.3 + k * 0.17).toFixed(2)}s`} />
+          ))}
+        </g>
+      ))}
+      <path class="stroke draw dash" d="M280 90 C 320 90, 330 60, 360 60" />
+      <path class="stroke draw dash" d="M280 128 C 320 128, 330 150, 360 150" />
+      <path class="stroke draw dash" d="M280 187 C 320 187, 330 230, 360 230" />
+      <text x="300" y="52" style="font-size:9px">LXC</text>
+      <text x="300" y="142" style="font-size:9px">DOCKER</text>
+      <text x="300" y="222" style="font-size:9px">LABS</text>
+      <text x="16" y="286">self-hosted · 24/7</text>
+    </g>
+  )}
+</svg>
+
+<style>
+  .blink {
+    animation: blink 2.2s steps(2, jump-none) infinite;
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+</style>

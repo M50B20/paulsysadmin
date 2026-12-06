@@ -1,16 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Footer from '../components/Footer.astro';
+import Base from '../layouts/Base.astro';
+import Site from '../components/Site.astro';
+import { content } from '../data/content';
+const t = content.fr;
 ---
-
-<Layout title="Paul P. — Infrastructure & Cybersecurity">
-  <Nav />
-  <main>
-    <Hero />
-    <About />
-  </main>
-  <Footer />
-</Layout>
+<Base lang="fr" title={t.meta.title} description={t.meta.description} path="/">
+  <Site lang="fr" />
+</Base>

@@ -1,0 +1,328 @@
+---
+import { content, links, type Lang } from '../data/content';
+import Diagram from './Diagram.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang];
+const other = lang === 'fr' ? '/en/' : '/';
+const home = lang === 'fr' ? '/' : '/en/';
+
+const split = (s: string) => [...s].map((c) => (c === ' ' ? ' ' : c));
+const words = (s: string) => s.split(' ');
+
+const marquee = ['Proxmox VE', 'Ceph', 'Active Directory', 'FortiGate', 'Veeam', 'pfSense', 'Linux', 'PowerShell', 'VMware', 'Zabbix', 'Wazuh', 'Docker'];
+
+const navItems = [
+  { href: '#now', label: t.nav.now },
+  { href: '#projects', label: t.nav.projects },
+  { href: '#path', label: t.nav.path },
+  { href: '#skills', label: t.nav.skills },
+  { href: '#contact', label: t.nav.contact },
+];
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+---
+
+<a class="skip" href="#main">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro-bar"></div>
+  <div class="intro-name"><span>Paul P.</span></div>
+  <div class="intro-count">000</div>
+</div>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href={home} class="nav-logo">
+    <span class="dot"></span>Paul P.
+  </a>
+  <nav class="nav-links" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+    {navItems.map((n) => <a href={n.href} data-hover>{n.label}</a>)}
+  </nav>
+  <div class="nav-right">
+    <a class="lang mono" href={other} hreflang={lang === 'fr' ? 'en' : 'fr'} aria-label={`${t.nav.switchShort} — ${t.nav.switchLabel}`} data-hover>{t.nav.switchShort}</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  {navItems.map((n, i) => (
+    <a href={n.href}><span>0{i + 1}</span>{n.label}</a>
+  ))}
+</div>
+
+<main id="main">
+  <!-- ============================================ HERO -->
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="hero-top">
+      <span class="mono" data-hero-fade>{t.hero.eyebrow}</span>
+      <span class="mono" data-hero-fade>{t.hero.location} · 43°N 1°E</span>
+    </div>
+    <div class="hero-inner wrap">
+      <h1 class="hero-name display" aria-label="Paul PICHON">
+        <span class="row" aria-hidden="true">{split('Paul').map((c) => <span class="char">{c}</span>)}<span class="char gap">{'\u00a0'}</span>{split('P.').map((c) => <span class="char outline">{c}</span>)}</span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-role" data-hero-fade>{t.hero.role}</p>
+        <p class="hero-sub" data-hero-fade>{t.hero.sub}</p>
+        <a href="#statement" class="scroll-cue mono" data-hero-fade data-hover>
+          <span class="track"></span>{t.hero.scroll}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ STATEMENT -->
+  <section class="statement" id="statement">
+    <div class="wrap">
+      <p class="statement-lines display" data-words>
+        {t.statement.lines.map((l) => (
+          <span class="line">{words(l).map((w) => <span class="w">{w}</span>)}</span>
+        ))}
+      </p>
+      <div class="statement-body">
+        <p data-reveal>{t.statement.body}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ FIGURES -->
+  <section class="figures" aria-label={t.figures.title}>
+    <div class="wrap figures-grid">
+      {t.figures.items.map((f) => (
+        <div class="figure" data-reveal>
+          <p class="figure-value">
+            <span data-count={f.value}>{f.value}</span><span class="fig-unit">{f.unit}</span>
+          </p>
+          <p class="figure-label">{f.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================ EXPAND PANEL -->
+  <section class="expand" aria-label={t.expand.title.join(' ')}>
+    <div class="expand-stage" data-expand>
+      <div class="expand-panel">
+        <div class="rack-holder" aria-hidden="true"><div class="rack">
+          {Array.from({ length: 9 }, (_, u) => (
+            <div class={`unit${u === 4 ? ' unit-wide' : ''}`}>
+              <span class="unit-bay"></span>
+              <span class="unit-bay"></span>
+              <span class="unit-grill"></span>
+              <span class="unit-leds">
+                {Array.from({ length: u === 4 ? 12 : 4 }, (_, k) => (
+                  <i style={`animation-delay:${((u * 7 + k * 13) % 23) / 10}s;animation-duration:${1.4 + ((u + k) % 5) * 0.35}s`}></i>
+                ))}
+              </span>
+            </div>
+          ))}
+          <div class="rack-sweep"></div>
+        </div></div>
+        <div class="expand-shade"></div>
+        <div class="expand-copy wrap">
+          <p class="eyebrow mono">{t.expand.eyebrow}</p>
+          <h2 class="expand-title display">
+            {t.expand.title.map((l) => <span class="line-mask"><span>{l}</span></span>)}
+          </h2>
+          <ul class="expand-stack mono">
+            {t.expand.stack.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ NOW -->
+  <section class="section now" id="now">
+    <div class="wrap">
+      <div class="now-head">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow mono">{t.now.eyebrow}</span>
+          <h2 class="section-title display" data-lines>
+            <span class="line-mask"><span>{t.now.title}</span></span>
+          </h2>
+        </div>
+        <div data-reveal>
+          <p class="now-lead">{t.now.lead}</p>
+          <p class="now-role mono"><strong>{t.now.role}</strong><span>{t.now.period}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="hscroll" data-hscroll>
+      <div class="hscroll-track">
+        {t.now.cards.map((c, i) => (
+          <article class="card" data-card>
+            <div class="card-top mono">
+              <span class="card-tag">{c.tag}</span>
+              <span>0{i + 1} / 0{t.now.cards.length}</span>
+            </div>
+            <p class="card-num" aria-hidden="true">0{i + 1}</p>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span class="marquee-item">{m}</span>)}
+    </div>
+  </div>
+
+  <!-- ============================================ PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow mono">{t.projects.eyebrow}</span>
+        <h2 class="section-title display" data-lines>
+          <span class="line-mask"><span>{t.projects.title}</span></span>
+        </h2>
+      </div>
+
+      {t.projects.list.map((p) => (
+        <article class="project" id={`p-${p.id}`}>
+          <div class="project-aside">
+            <div class="project-sticky">
+              <p class="project-index" aria-hidden="true">{p.index}</p>
+              <h3 class="project-title display">{p.title}</h3>
+              <p class="project-kicker mono">{p.kicker}</p>
+              <p class="project-period mono">{p.period}</p>
+              <figure class="project-figure" data-figure>
+                <Diagram id={p.id} />
+              </figure>
+            </div>
+          </div>
+          <div class="project-main">
+            <p class="project-summary" data-reveal>{p.summary}</p>
+            <div class="specs" data-reveal>
+              <p class="specs-label mono">{t.projects.specsLabel}</p>
+              <dl class="specs-grid">
+                {p.specs.map((s) => (
+                  <div class="spec">
+                    <dt class="spec-k mono">{s.k}</dt>
+                    <dd class="spec-v">{s.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <ul class="points">
+              {p.points.map((pt) => <li data-reveal>{pt}</li>)}
+            </ul>
+            <div class="chips" data-reveal>
+              {p.stack.map((s) => <span class="chip">{s}</span>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================ PATH -->
+  <section class="section" id="path" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow mono">{t.path.eyebrow}</span>
+        <h2 class="section-title display" data-lines>
+          <span class="line-mask"><span>{t.path.title}</span></span>
+        </h2>
+        <p class="legend mono">
+          <span><i class="f"></i>{lang === 'fr' ? 'Expérience' : 'Experience'}</span>
+          <span><i></i>{lang === 'fr' ? 'Formation' : 'Education'}</span>
+        </p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"><span></span></div>
+        <ol style="padding:0;margin:0;list-style:none">
+        {t.path.items.map((it) => (
+          <li class="tl-item" data-type={it.type} data-reveal>
+            <p class="tl-when mono">{it.when}</p>
+            <div>
+              <h3 class="tl-what">{it.what}</h3>
+              <p class="tl-where mono">{it.where}</p>
+            </div>
+            <p class="tl-note">{it.note}</p>
+          </li>
+        ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ SKILLS -->
+  <section class="section" id="skills" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow mono">{t.skills.eyebrow}</span>
+        <h2 class="section-title display" data-lines>
+          <span class="line-mask"><span>{t.skills.title}</span></span>
+        </h2>
+      </div>
+      <div class="skills-grid">
+        {t.skills.groups.map((g) => (
+          <div class="skill-group" data-reveal>
+            <h3>{g.name}</h3>
+            <ul>
+              {g.items.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="certs">
+        <h3 data-reveal>{t.skills.certsTitle}</h3>
+        <ul>
+          {t.skills.certs.map((c) => (
+            <li class="cert" data-reveal>
+              <span class="cert-name">{c.name}</span>
+              <span class="cert-org mono">{c.org}</span>
+              <span class="cert-year mono">{c.year}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow mono">{t.contact.eyebrow}</span>
+      <h2 class="contact-title display" data-lines style="margin-top:2rem">
+        <span class="line-mask"><span>{t.contact.title}</span></span>
+      </h2>
+      <p class="contact-text" data-reveal>{t.contact.text}</p>
+      <div class="contact-links" data-reveal>
+        <a class="btn btn-primary" href={links.linkedin} target="_blank" rel="noopener noreferrer" data-magnetic data-hover>
+          LinkedIn <Fragment set:html={arrow} />
+        </a>
+        <a class="btn" href={links.github} target="_blank" rel="noopener noreferrer" data-magnetic data-hover>
+          GitHub <Fragment set:html={arrow} />
+        </a>
+      </div>
+
+      <footer class="footer mono">
+        <span>© {new Date().getFullYear()} Paul PICHON</span>
+        <span>{t.footer.built}</span>
+        <a href="#top" data-hover>{t.footer.top} ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+  import '../scripts/main';
+</script>

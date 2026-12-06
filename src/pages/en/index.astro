@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Site from '../../components/Site.astro';
+import { content } from '../../data/content';
+const t = content.en;
+---
+<Base lang="en" title={t.meta.title} description={t.meta.description} path="/en/">
+  <Site lang="en" />
+</Base>
