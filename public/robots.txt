@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paulsysadmin.fr/sitemap.xml
+Sitemap: https://paulsysadmin.fr/sitemap-index.xml
